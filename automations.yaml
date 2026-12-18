@@ -102,11 +102,11 @@
   description: ''
   triggers:
   - type: power
-    device_id: 9f39fceaf4e1569f76ca17c4ee28aec8
+    device_id: 70009f4c5c6f6741ad164bb83e8275bb
     entity_id: 57d7b0e9097d7d361ca35258e9cf3b9b
     domain: sensor
     trigger: device
-    above: 35
+    above: 35.4
     for:
       hours: 0
       minutes: 1
@@ -114,7 +114,7 @@
   conditions: []
   actions:
   - type: turn_off
-    device_id: 9f39fceaf4e1569f76ca17c4ee28aec8
+    device_id: 70009f4c5c6f6741ad164bb83e8275bb
     entity_id: 179dd7aaf0e1b534f3f332b66eccfa03
     domain: switch
   mode: single
