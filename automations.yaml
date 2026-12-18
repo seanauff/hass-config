@@ -347,7 +347,7 @@
       include_dynamic_lighting: enable_sun_elevation_colour_brightness
       dynamic_lighting_min_brightness: 40
       dynamic_lighting_max_colour_temp: 5800
-      dynamic_lighting_min_colour_temp: 2000
+      dynamic_lighting_min_colour_temp: 2700
       dynamic_lighting_time_end_morning: '12:00:00'
       dynamic_lighting_time_end_evening: '22:30:00'
       include_night_lights: night_lights_enabled
@@ -475,8 +475,8 @@
         - light.sunroom_light
       include_time: time_disabled
       after_time: '21:30:00'
-      dynamic_lighting_min_colour_temp: 2100
-      dynamic_lighting_sun_elevation_end_rising: 52
+      dynamic_lighting_min_colour_temp: 2500
+      dynamic_lighting_sun_elevation_end_rising: 44.5
       dynamic_lighting_sun_elevation_start_falling: 20
       dynamic_lighting_max_brightness: 100
       time_delay: 8
@@ -484,6 +484,7 @@
       dim_before_off_boolean: input_boolean.living_room_motion_lights_dim_before_off_toggle_helper
       include_night_glow: night_glow_enabled
       dynamic_lighting_sun_elevation_end_falling: -18
+      dynamic_lighting_sun_elevation_start_rising: -10
 - id: '1762521685326'
   alias: Aux Fridge Power Watchdog
   description: ''
