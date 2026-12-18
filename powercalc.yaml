@@ -4,15 +4,15 @@
     - entity_id: climate.main_house_thermostat_cloud # only the cloud version from the ecobee integration exposes the states_power attribute
       name: Main House HVAC System
       fixed:
-        power: 20
+        power: 11
         states_power:
-          equipment_running|fan: 400 # fan only
+          equipment_running|fan: 425 # fan only
           equipment_running|auxHeat1,fan: 9000 # Heat (Electric Strips Stage 1)
           #equipment_running|auxHeat1,auxHeat2,fan: 12000 # Heat (Electric Strips Stage 1+2) Stage 2 is disabled by circuit breaker, so this state is not used
-          equipment_running|fan,heatPump: 3500 # Heat (Heat Pump)
+          equipment_running|fan,heatPump: 3125 # Heat (Heat Pump)
           equipment_running|auxHeat1,fan,heatPump: 12500 # Heat (Heat Pump + Electric Strips Stage 1)
           #equipment_running|heatPump,auxHeat1,auxHeat2,fan: 15500 # Heat (Heat Pump + Electric Strips Stage 1+2) Stage 2 is disabled by circuit breaker, so this state is not used
-          equipment_running|compCool1,fan: 3500 # AC
+          equipment_running|compCool1,fan: 3125 # AC
 
     # North Wing HVAC System 
     - entity_id: climate.north_wing_thermostat_cloud # only the cloud version from the ecobee integration exposes the states_power attribute
@@ -32,12 +32,34 @@
     - entity_id: climate.mud_room_thermostat_cloud # only the cloud version from the ecobee integration exposes the states_power attribute
       name: Mud Room HVAC System
       fixed:
-        power: 20
+        power: 10
         states_power:
-          equipment_running|fan: 250 # fan only
+          equipment_running|fan: 185 # fan only
           equipment_running|auxHeat1,fan: 6000 # Heat (Electric Strips Stage 1)
           #equipment_running|auxHeat1,auxHeat2,fan: 8000 # Heat (Electric Strips Stage 1+2) Stage 2 is disabled by circuit breaker, so this state is not used
-          equipment_running|fan,heatPump: 2500 # Heat (Heat Pump)
+          equipment_running|fan,heatPump: 1615 # Heat (Heat Pump)
           equipment_running|auxHeat1,fan,heatPump: 8500 # Heat (Heat Pump + Electric Strips Stage 1)
           #equipment_running|heatPump,auxHeat1,auxHeat2,fan: 10500 # Heat (Heat Pump + Electric Strips Stage 1+2) Stage 2 is disabled by circuit breaker, so this state is not used
-          equipment_running|compCool1,fan: 2500 # AC
+          equipment_running|compCool1,fan: 1615 # AC
+
+    # Roborock Qrevo 2 Pro. Values are initial estimates; refine with plug-level measurements.
+    - entity_id: sensor.qrevo_2_pro_series_battery
+      name: Roborock Qrevo 2 Pro Vacuum
+      create_energy_sensor: true
+      standby_power: 0.2
+      calculation_enabled_condition: "{{ is_state('vacuum.qrevo_2_pro_series', 'docked') }}"
+      linear:
+        calibrate:
+          - 0 -> 45
+          - 20 -> 40
+          - 50 -> 32
+          - 80 -> 22
+          - 95 -> 12
+          - 100 -> 3
+
+    - entity_id: switch.qrevo_2_pro_series_dock_mop_drying
+      name: Roborock Qrevo 2 Pro Dock
+      fixed:
+        power: 2.1
+        states_power:
+          'on': 65
