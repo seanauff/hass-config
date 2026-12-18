@@ -776,6 +776,10 @@
         - binary_sensor.mud_room_door_lock_replace_battery_now
         - binary_sensor.mud_room_door_lock_replace_battery_soon
         - sensor.ups_battery_charge
+        - sensor.eb3a2317000707446_battery_soc
+        device_id:
+        - a1e8ea08689ad8abc784bccf1bbf2901
+        - 54e13dad96dc374e21dc3d4fa170c868
       battery_level: 5
 - id: '1765076401301'
   alias: Pantry Light Automation
