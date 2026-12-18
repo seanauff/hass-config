@@ -640,6 +640,10 @@
         - light.pool_lights_gamma
         - light.living_room_porch_light
         - light.backyard_hedge_twinkly_group
+        - light.twinkly_58fda9_pool_fence
+        - light.twinkly_3a79f5_dining_room
+        - light.twinkly_230341_enchanted_grotto
+        - switch.s31_17_relay
       include_dynamic_lighting: enable_sun_elevation_brightness
       dynamic_lighting_min_brightness: 16
       dynamic_lighting_time_end_evening: '22:00:00'
