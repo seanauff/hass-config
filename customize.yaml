@@ -1,5 +1,0 @@
-sensor.hvac_system_runtime_hours_energy:
-  unit_of_measurement: h
-  device_class: duration
-  friendly_name: HVAC System Runtime Hours
-  icon: mdi:timer-outline
